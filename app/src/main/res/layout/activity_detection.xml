@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F5F7FC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Spamora"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#172554"
+            android:gravity="center"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Spam Detection"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#172554"
+            android:layout_marginTop="36dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Paste a message, SMS, or email to analyze it."
+            android:textSize="15sp"
+            android:textColor="#64748B"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="18dp"/>
+
+        <EditText
+            android:id="@+id/messageInput"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:gravity="top|start"
+            android:padding="16dp"
+            android:hint="Paste your message here..."
+            android:textSize="16sp"
+            android:inputType="textMultiLine|textCapSentences"
+            android:importantForAutofill="no"/>
+
+        <Button
+            android:id="@+id/checkButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Analyze Message"
+            android:textAllCaps="false"
+            android:textSize="17sp"
+            android:layout_marginTop="20dp"/>
+
+        <TextView
+            android:id="@+id/resultTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Analysis Result"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#172554"
+            android:layout_marginTop="30dp"/>
+
+        <TextView
+            android:id="@+id/resultText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your result will appear here."
+            android:textSize="15sp"
+            android:textColor="#475569"
+            android:padding="18dp"
+            android:layout_marginTop="12dp"
+            android:background="#E5EAF4"/>
+
+    </LinearLayout>
+
+</ScrollView>

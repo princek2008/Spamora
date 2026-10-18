@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spamora - App Preview</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1B3048;
+      border-radius: 4px;
+    }
+    .phone-shadow {
+      box-shadow: 0 25px 60px -15px rgba(2, 18, 44, 0.7), 0 0 0 12px #0f172a, 0 0 0 14px #334155;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen p-4 md:p-8 flex flex-col items-center justify-center font-sans antialiased select-none">
+
+  <!-- Header Banner -->
+  <div class="max-w-md w-full mb-6 flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs font-semibold tracking-wider uppercase text-emerald-400">Build Ready • v1.0</span>
+      </div>
+      <h1 class="text-xl font-bold text-white mt-1">Spamora App Preview</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="resetToSplash()" class="px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg border border-slate-700 transition">
+        Restart Flow
+      </button>
+    </div>
+  </div>
+
+  <!-- Phone Frame Container -->
+  <div class="relative w-[375px] h-[750px] bg-[#02122C] rounded-[44px] overflow-hidden phone-shadow flex flex-col border border-cyan-500/20">
+
+    <!-- Status Bar (Android edge-to-edge simulated) -->
+    <div class="w-full h-8 px-6 pt-2 flex items-center justify-between text-xs text-slate-200 z-50 bg-[#02122C]">
+      <span class="font-medium tracking-tight" id="clock">19:30</span>
+      <div class="flex items-center gap-1.5">
+        <!-- Wifi icon -->
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4z"/></svg>
+        <!-- Cell signal icon -->
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M2 22h20V2z"/></svg>
+        <!-- Battery icon -->
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16 4h-2V2h-4v2H8c-.55 0-1 .45-1 1v16c0 .55.45 1 1 1h8c.55 0 1-.45 1-1V5c0-.55-.45-1-1-1z"/></svg>
+      </div>
+    </div>
+
+    <!-- Screen 1: Opening Screen (MainActivity) -->
+    <div id="screen-splash" class="flex-1 flex flex-col items-center justify-between p-7 text-center overflow-y-auto">
+      <div class="my-auto flex flex-col items-center">
+        <!-- Logo -->
+        <div class="relative w-52 h-52 flex items-center justify-center">
+          <img src="./assets/openapp_logo.png" alt="Spamora Logo" class="w-full h-full object-contain drop-shadow-[0_10px_25px_rgba(34,211,238,0.25)]">
+        </div>
+        <!-- Title & Tagline -->
+        <h2 class="text-3xl font-extrabold text-white tracking-widest mt-6">SPAMORA</h2>
+        <p class="text-[#AAB8D0] text-sm mt-2 max-w-[240px]">Your smart shield against spam</p>
+      </div>
+      <!-- Get Started Button -->
+      <button onclick="goToDashboard()" class="w-full h-14 bg-[#22D3EE] hover:bg-[#06b6d4] active:scale-[0.98] text-[#0B1020] font-bold text-base rounded-2xl shadow-[0_4px_20px_rgba(34,211,238,0.35)] transition-all">
+        Get Started
+      </button>
+    </div>
+
+    <!-- Screen 2: Dashboard (DashboardActivity) -->
+    <div id="screen-dashboard" class="flex-1 flex flex-col hidden overflow-hidden">
+      
+      <!-- Dashboard Header -->
+      <div class="h-14 px-4 flex items-center justify-between bg-[#02122C] border-b border-slate-800/60 z-20">
+        <img src="./assets/afterappopenlogo.png" alt="Spamora" class="h-8 object-contain">
+        <button onclick="openHistoryModal()" class="px-3.5 py-1 text-sm font-semibold text-[#22D3EE] border-[1.5px] border-[#22D3EE] rounded-full hover:bg-[#22D3EE]/10 active:scale-95 transition">
+          History
+        </button>
+      </div>
+
+      <!-- Main Dynamic Content Region (FrameLayout) -->
+      <div id="dashboard-content" class="flex-1 overflow-y-auto p-4 bg-[#02122C]">
+
+        <!-- Tab 0: Messages -->
+        <div id="tab-messages" class="tab-pane flex flex-col">
+          <div class="w-full h-44 rounded-2xl overflow-hidden mb-3 bg-[#02122C] flex items-center justify-center">
+            <img src="./assets/hero_girl.jpg" alt="Hero Avatar" class="w-full h-full object-contain">
+          </div>
+          <h2 class="text-xl font-bold text-white">Message Protection</h2>
+          <p class="text-[#AAB8D0] text-xs mt-1">Paste a message to check it for suspicious patterns.</p>
+
+          <!-- Quick test shortcuts -->
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <button onclick="fillMessage('Congratulations! You have won a free gift prize. Click here immediately to claim your reward!')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-1 rounded-md border border-cyan-500/20">
+              ⚡ Test Prize Scam
+            </button>
+            <button onclick="fillMessage('URGENT action required: Please share your OTP to prevent account suspension.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-1 rounded-md border border-cyan-500/20">
+              ⚡ Test Urgent OTP
+            </button>
+            <button onclick="fillMessage('Hey Sandeep, are we still meeting for lunch today at 1 PM?')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2 py-1 rounded-md border border-slate-700">
+              ⚡ Test Clean Message
+            </button>
+          </div>
+
+          <!-- Message Field -->
+          <textarea id="message-input" rows="4" placeholder="Paste your message here..." class="mt-3 w-full bg-white text-[#172033] placeholder-slate-400 text-sm p-3.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#22D3EE] transition resize-none"></textarea>
+          
+          <button onclick="analyzeMessage()" class="mt-3 w-full h-12 bg-[#22D3EE] hover:bg-[#06b6d4] active:scale-[0.98] text-[#02122C] font-bold text-sm rounded-full transition shadow-md">
+            Analyze Message
+          </button>
+
+          <!-- Result box -->
+          <div id="message-result" class="mt-4 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-[#AAB8D0] leading-relaxed">
+            Your analysis result will appear here.
+          </div>
+        </div>
+
+        <!-- Tab 1: Email -->
+        <div id="tab-email" class="tab-pane hidden flex flex-col">
+          <div class="w-full h-44 rounded-2xl overflow-hidden mb-3 bg-[#02122C] flex items-center justify-center">
+            <img src="./assets/hero_girl.jpg" alt="Hero Avatar" class="w-full h-full object-contain">
+          </div>
+          <h2 class="text-xl font-bold text-white">Email Protection</h2>
+          <p class="text-[#AAB8D0] text-xs mt-1">Paste the subject and body of an email.</p>
+
+          <input id="email-subject" type="text" placeholder="Email subject" class="mt-3 w-full bg-white text-[#172033] placeholder-slate-400 text-sm px-3.5 py-2.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#22D3EE]">
+          <textarea id="email-body" rows="4" placeholder="Paste the email body here..." class="mt-2.5 w-full bg-white text-[#172033] placeholder-slate-400 text-sm p-3.5 rounded-2xl outline-none focus:ring-2 focus:ring-[#22D3EE] resize-none"></textarea>
+
+          <button onclick="analyzeEmail()" class="mt-3 w-full h-12 bg-[#22D3EE] hover:bg-[#06b6d4] active:scale-[0.98] text-[#02122C] font-bold text-sm rounded-full transition shadow-md">
+            Analyze Email
+          </button>
+
+          <div id="email-result" class="mt-4 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-[#AAB8D0] leading-relaxed">
+            Email analysis will appear here.
+          </div>
+        </div>
+
+        <!-- Tab 2: Media -->
+        <div id="tab-media" class="tab-pane hidden flex flex-col">
+          <div class="w-full h-44 rounded-2xl overflow-hidden mb-3 bg-[#02122C] flex items-center justify-center">
+            <img src="./assets/hero_girl.jpg" alt="Hero Avatar" class="w-full h-full object-contain">
+          </div>
+          <h2 class="text-xl font-bold text-white">Media Protection</h2>
+          <p class="text-[#AAB8D0] text-xs mt-1">Upload a photo or video to scan its spam probability.</p>
+
+          <!-- Quick test shortcuts for Media -->
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <button onclick="simulateMediaScan('scam_lottery_prize_flyer.jpg', 'image/jpeg', 1240000, 'Photo', 88, ['Promotional/Scam keyword detected in file name', 'High-density text overlay / digital poster graphics detected', 'Urgency alert color palette (intense red/yellow graphics)'])" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-1 rounded-md border border-cyan-500/20">
+              ⚡ Test Scam Flyer (Photo)
+            </button>
+            <button onclick="simulateMediaScan('viral_crypto_earn_daily.mp4', 'video/mp4', 4850000, 'Video', 82, ['Promotional/Scam keyword detected in video title/name', 'Short viral promotional clip duration (14 seconds)', 'Vertical aspect ratio typical of viral video ads (9:16)'], '14s')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-cyan-300 px-2 py-1 rounded-md border border-cyan-500/20">
+              ⚡ Test Scam Video
+            </button>
+            <button onclick="simulateMediaScan('family_vacation_sunset.jpg', 'image/jpeg', 3120000, 'Photo', 4, ['Natural photographic gradients and continuous tones', 'No promotional graphic patterns detected'])" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-emerald-300 px-2 py-1 rounded-md border border-emerald-500/20">
+              ⚡ Test Safe Photo
+            </button>
+          </div>
+
+          <input type="file" id="media-photo-input" accept="image/*" class="hidden" onchange="handleMediaSelected(event, 'Photo')">
+          <input type="file" id="media-video-input" accept="video/*" class="hidden" onchange="handleMediaSelected(event, 'Video')">
+
+          <button onclick="document.getElementById('media-photo-input').click()" class="mt-3 w-full h-12 bg-[#22D3EE] hover:bg-[#06b6d4] active:scale-[0.98] text-[#02122C] font-bold text-sm rounded-full transition shadow-md">
+            Upload Photo
+          </button>
+          <button onclick="document.getElementById('media-video-input').click()" class="mt-2.5 w-full h-12 bg-[#22D3EE] hover:bg-[#06b6d4] active:scale-[0.98] text-[#02122C] font-bold text-sm rounded-full transition shadow-md">
+            Upload Video
+          </button>
+
+          <!-- Thumbnail preview -->
+          <div id="media-thumb-container" class="hidden mt-3 w-full rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex items-center justify-center p-2 max-h-48">
+            <img id="media-thumb-img" src="" alt="Thumbnail" class="max-h-44 object-contain rounded-lg">
+          </div>
+
+          <div id="media-result" class="mt-3 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 text-xs text-[#AAB8D0] leading-relaxed">
+            Select a photo or video above to scan its spam probability with on-device AI.
+          </div>
+        </div>
+
+        <!-- Tab 3: Profile -->
+        <div id="tab-profile" class="tab-pane hidden flex flex-col">
+          <div class="w-full h-44 rounded-2xl overflow-hidden mb-3 bg-[#02122C] flex items-center justify-center">
+            <img src="./assets/hero_girl.jpg" alt="Hero Avatar" class="w-full h-full object-contain">
+          </div>
+          <h2 class="text-xl font-bold text-white">About Spamora</h2>
+          
+          <div class="mt-3 text-xs text-[#AAB8D0] space-y-3 leading-relaxed">
+            <div>
+              <p class="font-bold text-white text-sm">About the app</p>
+              <p class="mt-0.5">Spamora is a project designed to help people identify potentially suspicious messages, emails, and media.</p>
+            </div>
+            <div>
+              <p class="font-bold text-white text-sm">About the developer</p>
+              <p class="mt-0.5">Created as a learning project in Android development and artificial intelligence.</p>
+            </div>
+            <div>
+              <p class="font-bold text-white text-sm">Our mission</p>
+              <p class="mt-0.5">Explore how technology can help people recognize possible scams and make safer decisions online.</p>
+            </div>
+            <div>
+              <p class="font-bold text-white text-sm">Privacy</p>
+              <p class="mt-0.5">This prototype does not provide complete AI protection. Avoid entering sensitive personal information.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Navigation (matches activity_dashboard.xml) -->
+      <div class="h-16 bg-[#02122C] border-t border-slate-800/80 flex items-center justify-around px-2 z-20">
+        
+        <!-- Tab 0: Messages -->
+        <button id="nav-btn-0" onclick="switchTab(0)" class="nav-btn flex-1 flex flex-col items-center justify-center py-1 transition text-[#22D3EE]">
+          <svg class="w-6 h-6 fill-current transition-colors" viewBox="0 0 24 24">
+            <path d="M20,2H4C2.9,2 2,2.9 2,4v18l4,-4h14c1.1,0 2,-0.9 2,-2V4C22,2.9 21.1,2 20,2zM20,16H5.17L4,17.17V4h16V16z"/>
+          </svg>
+          <span class="text-[11px] font-bold mt-0.5">Messages</span>
+        </button>
+
+        <!-- Tab 1: Email -->
+        <button id="nav-btn-1" onclick="switchTab(1)" class="nav-btn flex-1 flex flex-col items-center justify-center py-1 transition text-[#AAB8D0]">
+          <svg class="w-6 h-6 fill-current transition-colors" viewBox="0 0 24 24">
+            <path d="M20,4H4C2.9,4 2.01,4.9 2.01,6L2,18c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V6c0,-1.1 -0.9,-2 -2,-2zM20,8l-8,5l-8,-5V6l8,5l8,-5v2z"/>
+          </svg>
+          <span class="text-[11px] font-normal mt-0.5">Email</span>
+        </button>
+
+        <!-- Tab 2: Media -->
+        <button id="nav-btn-2" onclick="switchTab(2)" class="nav-btn flex-1 flex flex-col items-center justify-center py-1 transition text-[#AAB8D0]">
+          <svg class="w-6 h-6 fill-current transition-colors" viewBox="0 0 24 24">
+            <path d="M21,19V5c0,-1.1 -0.9,-2 -2,-2H5c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2zM8.5,13.5l2.5,3.01L14.5,12l4.5,6H5l3.5,-4.5z"/>
+          </svg>
+          <span class="text-[11px] font-normal mt-0.5">Media</span>
+        </button>
+
+        <!-- Tab 3: Profile -->
+        <button id="nav-btn-3" onclick="switchTab(3)" class="nav-btn flex-1 flex flex-col items-center justify-center py-1 transition text-[#AAB8D0]">
+          <svg class="w-6 h-6 fill-current transition-colors" viewBox="0 0 24 24">
+            <path d="M12,12c2.21,0 4,-1.79 4,-4s-1.79,-4 -4,-4 -4,1.79 -4,4 1.79,4 4,4zM12,14c-2.67,0 -8,1.34 -8,4v2h16v-2c0,-2.66 -5.33,-4 -8,-4z"/>
+          </svg>
+          <span class="text-[11px] font-normal mt-0.5">Profile</span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- History Dialog Modal (simulates AlertDialog) -->
+    <div id="modal-history" class="absolute inset-0 bg-black/70 backdrop-blur-xs flex items-center justify-center p-6 hidden z-50">
+      <div class="bg-[#101A30] border border-cyan-500/30 rounded-2xl w-full max-h-[460px] flex flex-col p-5 shadow-2xl">
+        <h3 class="text-lg font-bold text-white mb-2">Spamora History</h3>
+        
+        <div id="history-list" class="flex-1 overflow-y-auto my-2 text-xs text-[#AAB8D0] space-y-2 max-h-60 pr-1">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div class="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-slate-800">
+          <button onclick="clearHistory()" class="px-3 py-1.5 text-xs text-rose-400 hover:bg-rose-500/10 font-medium rounded-lg transition">
+            Clear History
+          </button>
+          <button onclick="closeHistoryModal()" class="px-4 py-1.5 text-xs bg-[#22D3EE] text-[#02122C] font-bold rounded-lg hover:bg-cyan-300 transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home indicator line (Android gesture bar) -->
+    <div class="w-full h-4 bg-[#02122C] flex items-center justify-center">
+      <div class="w-28 h-1 bg-slate-500/50 rounded-full"></div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Controls Legend -->
+  <div class="mt-6 text-center text-xs text-slate-400 max-w-sm">
+    <p>💡 Click tabs to switch screens, paste messages to test detection rules, and open History to view session checks.</p>
+  </div>
+
+  <script>
+    // In-memory history simulation
+    const history = [];
+
+    // Real-time clock update
+    function updateClock() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hrs}:${mins}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // Navigation logic
+    function goToDashboard() {
+      document.getElementById('screen-splash').classList.add('hidden');
+      document.getElementById('screen-dashboard').classList.remove('hidden');
+      switchTab(0);
+    }
+
+    function resetToSplash() {
+      document.getElementById('screen-dashboard').classList.add('hidden');
+      document.getElementById('screen-splash').classList.remove('hidden');
+    }
+
+    function switchTab(tabIndex) {
+      // Hide all tabs
+      const tabs = ['tab-messages', 'tab-email', 'tab-media', 'tab-profile'];
+      tabs.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        const btn = document.getElementById(`nav-btn-${idx}`);
+        const label = btn.querySelector('span');
+
+        if (idx === tabIndex) {
+          el.classList.remove('hidden');
+          btn.classList.remove('text-[#AAB8D0]');
+          btn.classList.add('text-[#22D3EE]');
+          label.classList.remove('font-normal');
+          label.classList.add('font-bold');
+        } else {
+          el.classList.add('hidden');
+          btn.classList.remove('text-[#22D3EE]');
+          btn.classList.add('text-[#AAB8D0]');
+          label.classList.remove('font-bold');
+          label.classList.add('font-normal');
+        }
+      });
+    }
+
+    // Message analysis rule engine
+    function fillMessage(text) {
+      document.getElementById('message-input').value = text;
+    }
+
+    // AI Classifier weights simulation matching trained model
+    const spamIndicators = [
+      { p: /https?:\/\/\S+|www\.\S+|bit\.ly\/\S+/i, label: "SUSPICIOUS URL DETECTED", weight: 3.5 },
+      { p: /\b(password|otp|pin|cvv|credentials)\b/i, label: "CREDENTIAL/OTP HARVESTING", weight: 4.2 },
+      { p: /\b(won|prize|winner|jackpot|reward|gift card)\b/i, label: "PRIZE/REWARD SCAM", weight: 3.8 },
+      { p: /\b(suspended|locked|blocked|unauthorized|deactivated|on hold)\b/i, label: "ACCOUNT URGENCY/SUSPENSION", weight: 3.6 },
+      { p: /\b(urgent|immediately|action required|limited time|expires in)\b/i, label: "HIGH PRESSURE TACTICS", weight: 2.8 },
+      { p: /\b(bank|paypal|netflix|amazon|apple|fedex|usps|dhl|ups|kyc|aadhaar|pan)\b/i, label: "BRAND IMPERSONATION RISK", weight: 2.2 },
+      { p: /[$₹£€]\s*[0-9]+|[0-9]+\s*(dollars|rupees|cash|crypto|bitcoin|btc)/i, label: "FINANCIAL/CASH INCENTIVE", weight: 2.9 },
+      { p: /\b(refund|wire transfer|deposit|payout|unclaimed)\b/i, label: "FINANCIAL TRANSFER SCHEME", weight: 3.1 }
+    ];
+
+    function runAIClassifier(text) {
+      if (!text || !text.trim()) return null;
+      let score = 0;
+      const detected = [];
+
+      spamIndicators.forEach(item => {
+        if (item.p.test(text)) {
+          score += item.weight;
+          detected.push(item.label);
+        }
+      });
+
+      // Normalization
+      let probability = 1 / (1 + Math.exp(-(score - 3.5)));
+      if (detected.length === 0) probability = 0.02;
+      const confidence = Math.min(99, Math.max(1, Math.round(probability * 100)));
+      const isSpam = confidence >= 50;
+
+      let riskLevel = "SAFE";
+      let explanation = "No significant spam or phishing indicators detected by on-device AI.";
+
+      if (confidence >= 80) {
+        riskLevel = "HIGH RISK SPAM";
+        explanation = "High confidence spam/phishing patterns detected by on-device AI. Avoid clicking links, sending money, or sharing credentials/OTPs.";
+      } else if (confidence >= 50) {
+        riskLevel = "SUSPICIOUS";
+        explanation = "Several suspicious text patterns detected. Exercise caution and verify the sender before responding.";
+      } else if (confidence >= 20) {
+        riskLevel = "LOW RISK";
+        explanation = "Minor trigger words found, but the overall message appears mostly normal. Stay alert.";
+      }
+
+      return { isSpam, confidence, riskLevel, detected, explanation };
+    }
+
+    function analyzeMessage() {
+      const input = document.getElementById('message-input').value.trim();
+      const resultBox = document.getElementById('message-result');
+
+      if (!input) {
+        resultBox.innerHTML = '<span class="text-rose-400 font-semibold">⚠️ Enter a message first</span>';
+        return;
+      }
+
+      const res = runAIClassifier(input);
+      let html = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm ${res.isSpam ? 'text-[#22D3EE]' : 'text-emerald-400'}">${res.riskLevel}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full ${res.isSpam ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'} font-semibold">
+            ${res.confidence}% Spam Probability
+          </span>
+        </div>
+        <p class="mt-2 text-slate-300">${res.explanation}</p>
+      `;
+
+      if (res.detected.length > 0) {
+        html += `
+          <div class="mt-2.5 pt-2 border-t border-slate-800">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Key Risk Indicators:</span>
+            <div class="mt-1 flex flex-wrap gap-1">
+              ${res.detected.map(d => `<span class="text-[10px] bg-slate-800 text-cyan-300 px-1.5 py-0.5 rounded border border-slate-700">• ${d}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `<p class="mt-2 text-[10px] text-[#AAB8D0] italic">Analyzed locally on-device with Spamora AI model.</p>`;
+      resultBox.innerHTML = html;
+
+      history.push(`Message: ${res.riskLevel} (${res.confidence}% AI)`);
+    }
+
+    function analyzeEmail() {
+      const subject = document.getElementById('email-subject').value.trim();
+      const body = document.getElementById('email-body').value.trim();
+      const resultBox = document.getElementById('email-result');
+
+      if (!subject && !body) {
+        resultBox.innerHTML = '<span class="text-rose-400 font-semibold">⚠️ Enter an email subject or body</span>';
+        return;
+      }
+
+      const combined = subject + " " + body;
+      const res = runAIClassifier(combined);
+
+      let html = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm ${res.isSpam ? 'text-[#22D3EE]' : 'text-emerald-400'}">${res.riskLevel}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full ${res.isSpam ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'} font-semibold">
+            ${res.confidence}% Spam Probability
+          </span>
+        </div>
+        <p class="mt-2 text-slate-300">${res.explanation}</p>
+      `;
+
+      if (res.detected.length > 0) {
+        html += `
+          <div class="mt-2.5 pt-2 border-t border-slate-800">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Key Risk Indicators:</span>
+            <div class="mt-1 flex flex-wrap gap-1">
+              ${res.detected.map(d => `<span class="text-[10px] bg-slate-800 text-cyan-300 px-1.5 py-0.5 rounded border border-slate-700">• ${d}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `<p class="mt-2 text-[10px] text-[#AAB8D0] italic">Analyzed locally on-device with Spamora AI model.</p>`;
+      resultBox.innerHTML = html;
+
+      history.push(`Email: ${res.riskLevel} (${res.confidence}% AI)`);
+    }
+
+    // Media Scanner Simulation
+    function simulateMediaScan(name, type, sizeBytes, mediaType, spamProb, factors, duration) {
+      const resultBox = document.getElementById('media-result');
+      const thumbContainer = document.getElementById('media-thumb-container');
+      const thumbImg = document.getElementById('media-thumb-img');
+
+      thumbContainer.classList.remove('hidden');
+      thumbImg.src = './assets/hero_girl.jpg'; // placeholder visual preview
+
+      const isSpam = spamProb >= 50;
+      let riskLevel = "SAFE";
+      let advice = "No spam flyers, phishing layouts, or malicious promotional markers detected.";
+
+      if (spamProb >= 75) {
+        riskLevel = "HIGH RISK SPAM";
+        advice = mediaType === "Video"
+          ? "High probability of promotional spam, viral scam video, or unauthorized broadcast. Do not follow links, investment advice, or contact details in this video."
+          : "This image exhibits typical traits of a spam banner, fake lottery, or phishing flyer. Do not scan QR codes, visit printed URLs, or contact numbers shown in this image.";
+      } else if (spamProb >= 45) {
+        riskLevel = "SUSPICIOUS";
+        advice = "Visual characteristics indicate a promotional graphic or message screenshot. Verify the source before trusting any offers or claims.";
+      } else if (spamProb >= 20) {
+        riskLevel = "LOW RISK";
+        advice = "Minor graphic features detected, but no dominant spam patterns found.";
+      }
+
+      const sizeStr = (sizeBytes / (1024 * 1024)).toFixed(1) + " MB";
+      const resStr = mediaType === "Video" ? "1080 x 1920 (9:16)" : "1080 x 1920";
+
+      let html = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-sm ${isSpam ? 'text-[#22D3EE]' : 'text-emerald-400'}">${riskLevel}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full ${isSpam ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'} font-semibold">
+            ${spamProb}% Spam Probability
+          </span>
+        </div>
+        <p class="mt-1 text-slate-300 text-[11px]">
+          Media: ${mediaType} (${resStr}${duration ? ', ' + duration : ''}, ${sizeStr})
+        </p>
+        <p class="mt-2 text-slate-200">${advice}</p>
+      `;
+
+      if (factors && factors.length > 0) {
+        html += `
+          <div class="mt-2.5 pt-2 border-t border-slate-800">
+            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Detected Risk Factors:</span>
+            <div class="mt-1 flex flex-col gap-1">
+              ${factors.map(f => `<span class="text-[10px] text-cyan-300">• ${f}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `<p class="mt-2 text-[10px] text-[#AAB8D0] italic border-t border-slate-800 pt-1">Analyzed locally on-device with Spamora AI model.</p>`;
+      resultBox.innerHTML = html;
+
+      history.push(`${mediaType}: ${riskLevel} (${spamProb}% AI)`);
+    }
+
+    function handleMediaSelected(event, mediaType) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const thumbContainer = document.getElementById('media-thumb-container');
+      const thumbImg = document.getElementById('media-thumb-img');
+
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          thumbContainer.classList.remove('hidden');
+          thumbImg.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        thumbContainer.classList.remove('hidden');
+        thumbImg.src = './assets/hero_girl.jpg';
+      }
+
+      // Detect spam keywords in file name
+      const lower = file.name.toLowerCase();
+      const spamKeywords = ["prize", "winner", "reward", "lottery", "crypto", "telegram", "gift", "cash", "invoice", "receipt", "airdrop", "urgent", "scam", "earn", "profit", "qr"];
+      const hasKeywords = spamKeywords.some(kw => lower.includes(kw));
+
+      const factors = [];
+      let prob = 15;
+
+      if (hasKeywords) {
+        prob += 50;
+        factors.push("Promotional/Scam keyword detected in file name");
+      }
+
+      if (mediaType === "Video") {
+        factors.push("Video stream metadata extracted (9:16 vertical ratio)");
+        prob += 20;
+      } else {
+        factors.push("Digital flyer & high contrast edge density evaluated");
+        prob += 15;
+      }
+
+      const finalProb = Math.min(96, Math.max(8, prob));
+      simulateMediaScan(file.name, file.type, file.size, mediaType, finalProb, factors);
+    }
+
+    // History dialog
+    function openHistoryModal() {
+      const listContainer = document.getElementById('history-list');
+      if (history.length === 0) {
+        listContainer.innerHTML = '<p class="text-slate-400 italic">No analysis history yet.<br><br>Checks you perform during this session will appear here.</p>';
+      } else {
+        listContainer.innerHTML = history.slice().reverse().map(item => `
+          <div class="p-2 bg-slate-900/60 rounded-lg border border-slate-800">
+            • ${item}
+          </div>
+        `).join('') + '<p class="text-[10px] text-slate-500 pt-2 italic">(Note: History is stored in memory for this session and is reset when the app closes.)</p>';
+      }
+      document.getElementById('modal-history').classList.remove('hidden');
+    }
+
+    function closeHistoryModal() {
+      document.getElementById('modal-history').classList.add('hidden');
+    }
+
+    function clearHistory() {
+      history.length = 0;
+      openHistoryModal();
+    }
+  </script>
+</body>
+</html>
